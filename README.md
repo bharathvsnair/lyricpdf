@@ -1,5 +1,10 @@
 # lyricpdf
 
+[![Release](https://img.shields.io/github/v/release/bharathvsnair/lyricpdf?style=flat-square&color=blue)](https://github.com/bharathvsnair/lyricpdf/releases)
+[![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![License](https://img.shields.io/github/license/bharathvsnair/lyricpdf?style=flat-square&color=green)](https://github.com/bharathvsnair/lyricpdf/blob/main/LICENSE)
+[![Platform](https://img.shields.io/badge/platform-Linux-FCC624?style=flat-square&logo=linux&logoColor=black)](https://github.com/bharathvsnair/lyricpdf)
+
 A self-contained Linux command-line tool in Python that fetches song lyrics across multiple providers and exports print-ready A4 PDFs (and multi-song songbooks) with automatic Unicode font detection and interleaved romanisation.
 
 ## Features
