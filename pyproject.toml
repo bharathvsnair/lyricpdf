@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lyricpdf"
+version = "0.1.0"
+description = "Fetch song lyrics from multiple providers and export formatted A4 PDFs."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fpdf2>=2.8.2",
+    "syncedlyrics>=1.0.1",
+    "rich>=13.7.0",
+    "requests>=2.31.0",
+    "uroman>=1.3.1",
+    "indic-transliteration>=2.3.0",
+]
+
+[project.optional-dependencies]
+shaping = ["uharfbuzz>=0.39.0"]
+
+[project.scripts]
+lyricpdf = "lyricpdf.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
