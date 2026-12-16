@@ -5,7 +5,6 @@ from pathlib import Path
 import queue
 
 from rich.console import Console
-from rich.markdown import args
 from rich.panel import Panel
 from rich.prompt import Confirm, Prompt
 from rich.table import Table
