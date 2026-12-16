@@ -77,7 +77,7 @@ def _fc_match(pattern: str) -> Path | None:
         p = Path(out)
         if p.is_file() and p.suffix.lower() in {".ttf", ".otf"}:
             return p
-    except Exception:
+    except (OSError, subprocess.SubprocessError):
         return None
     return None
 

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+from contextlib import suppress
 from pathlib import Path
 
 from fpdf import FPDF
@@ -33,12 +34,8 @@ class LyricsPDF(FPDF):
         self.alias_nb_pages()
 
         # Enable complex script shaping (Indic/Arabic ligatures) if uharfbuzz is installed
-        try:
-            import uharfbuzz  # noqa: F401
-
+        with suppress(ImportError, RuntimeError, AttributeError):
             self.set_text_shaping(True)
-        except Exception:
-            pass
 
         self.add_font("BodyFont", style="", fname=str(font_suite.regular))
         self.add_font("BodyFont", style="B", fname=str(font_suite.bold))
@@ -48,11 +45,9 @@ class LyricsPDF(FPDF):
         fallback_names: list[str] = []
         for idx, fb_path in enumerate(font_suite.fallbacks):
             fb_name = f"Fallback_{idx}"
-            try:
+            with suppress(OSError, RuntimeError, ValueError):
                 self.add_font(fb_name, style="", fname=str(fb_path))
                 fallback_names.append(fb_name)
-            except Exception:
-                continue
 
         if fallback_names:
             self.set_fallback_fonts(fallback_names, exact_match=False)

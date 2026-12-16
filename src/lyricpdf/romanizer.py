@@ -1,11 +1,11 @@
 from __future__ import annotations
 
+import re
 import unicodedata
 from functools import lru_cache
 
-from indic_transliteration import sanscript
 import uroman as ur
-import re
+from indic_transliteration import sanscript
 
 # Match a trailing inherent schwa ('a') in OPTITRANS when preceded by
 # at least one vowel and one or more consonants (leaves uppercase 'A' intact).

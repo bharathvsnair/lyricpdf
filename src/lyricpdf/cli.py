@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import argparse
 from pathlib import Path
-import queue
 
 from rich.console import Console
 from rich.panel import Panel
@@ -207,9 +206,13 @@ def main() -> None:
 
     # Optional songbook creation for multi-song sessions (or explicit --songbook flag)
     songbook_title = args.songbook
-    if not songbook_title and len(saved_songs) > 1 and not args.yes:
-        if Confirm.ask("Combine all fetched songs into a single Songbook PDF with ToC?", default=True):
-            songbook_title = Prompt.ask("Songbook Title", default="My Lyrics Songbook").strip()
+    if (
+        not songbook_title
+        and len(saved_songs) > 1
+        and not args.yes
+        and Confirm.ask("Combine all fetched songs into a single Songbook PDF with ToC?", default=True)
+    ):
+        songbook_title = Prompt.ask("Songbook Title", default="My Lyrics Songbook").strip()
 
     if songbook_title:
         book_path = export_songbook_pdf(

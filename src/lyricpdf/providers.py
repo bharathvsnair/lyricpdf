@@ -1,8 +1,8 @@
 from __future__ import annotations
 
 import re
+from collections.abc import Iterator
 from dataclasses import dataclass
-from typing import Iterator
 
 import requests
 import syncedlyrics
@@ -77,7 +77,7 @@ def iter_lyrics_candidates(title: str, artist: str) -> Iterator[LyricsResult]:
     for provider in synced_providers:
         try:
             raw = syncedlyrics.search(query, providers=[provider])
-        except Exception:
+        except Exception:  # noqa: BLE001
             raw = None
 
         if raw:
